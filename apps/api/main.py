@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from apps.api.config import FRONTEND_ORIGIN
-from apps.api.routers import meta
+from apps.api.routers import chat, corpus, feedback, meta, schemes, search
 
 app = FastAPI(
     title="INDmoney MF Facts API",
@@ -21,3 +21,8 @@ app.add_middleware(
 )
 
 app.include_router(meta.router)
+app.include_router(chat.router)
+app.include_router(schemes.router)
+app.include_router(search.router)
+app.include_router(corpus.router)
+app.include_router(feedback.router)

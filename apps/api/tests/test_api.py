@@ -32,12 +32,11 @@ EXPECTED_URLS = {
 def test_health() -> None:
     response = client.get("/health")
     assert response.status_code == 200
-    assert response.json() == {
-        "status": "ok",
-        "model_loaded": False,
-        "index_count": 0,
-        "corpus_date": None,
-    }
+    body = response.json()
+    assert body["status"] == "ok"
+    assert body["index_count"] >= 0
+    assert body["model_loaded"] == (body["index_count"] > 0)
+    assert body["corpus_date"] is None or len(body["corpus_date"]) == 10
 
 
 def test_cors_allows_frontend_origin() -> None:

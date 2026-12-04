@@ -1,0 +1,148 @@
+{
+  "checked_at": "2026-12-04T16:19:53Z",
+  "base_url": "http://127.0.0.1:3000",
+  "viewports": [
+    {
+      "viewport": "360x640",
+      "welcome": {
+        "vw": 360,
+        "vh": 640,
+        "docW": 360,
+        "overflowX": false,
+        "sidebarVisible": false,
+        "menuVisible": true,
+        "navVisible": false,
+        "navText": "TodayExpense ratio of HDFC Flexi CapYesterdayELSS lock-in period",
+        "composerVisible": true,
+        "composerFormBottom": 576,
+        "messageBlocks": 0,
+        "sourceLinks": [],
+        "smallTargets": []
+      },
+      "drawer": {
+        "vw": 360,
+        "vh": 640,
+        "docW": 360,
+        "overflowX": false,
+        "sidebarVisible": false,
+        "menuVisible": true,
+        "navVisible": false,
+        "navText": "TodayExpense ratio of HDFC Flexi CapYesterdayELSS lock-in period",
+        "composerVisible": true,
+        "composerFormBottom": 576,
+        "messageBlocks": 0,
+        "sourceLinks": [],
+        "smallTargets": [],
+        "closedWithEscape": true
+      },
+      "chat": {
+        "vw": 360,
+        "vh": 640,
+        "docW": 360,
+        "overflowX": false,
+        "sidebarVisible": false,
+        "menuVisible": true,
+        "navVisible": false,
+        "navText": "TodayExpense ratio of HDFC Flexi CapYesterdayELSS lock-in period",
+        "composerVisible": true,
+        "composerFormBottom": 576,
+        "messageBlocks": 2,
+        "sourceLinks": [
+          "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth"
+        ],
+        "smallTargets": [],
+        "hasFreshness": true
+      }
+    },
+    {
+      "viewport": "768x1024",
+      "welcome": {
+        "vw": 768,
+        "vh": 1024,
+        "docW": 768,
+        "overflowX": false,
+        "sidebarVisible": false,
+        "menuVisible": true,
+        "navVisible": false,
+        "navText": "TodayExpense ratio of HDFC Flexi CapYesterdayELSS lock-in period",
+        "composerVisible": true,
+        "composerFormBottom": 960,
+        "messageBlocks": 0,
+        "sourceLinks": [],
+        "smallTargets": []
+      },
+      "drawer": {
+        "vw": 768,
+        "vh": 1024,
+        "docW": 768,
+        "overflowX": false,
+        "sidebarVisible": false,
+        "menuVisible": true,
+        "navVisible": false,
+        "navText": "TodayExpense ratio of HDFC Flexi CapYesterdayELSS lock-in period",
+        "composerVisible": true,
+        "composerFormBottom": 960,
+        "messageBlocks": 0,
+        "sourceLinks": [],
+        "smallTargets": [],
+        "closedWithEscape": true
+      },
+      "chat": {
+        "vw": 768,
+        "vh": 1024,
+        "docW": 768,
+        "overflowX": false,
+        "sidebarVisible": false,
+        "menuVisible": true,
+        "navVisible": false,
+        "navText": "TodayExpense ratio of HDFC Flexi CapYesterdayELSS lock-in period",
+        "composerVisible": true,
+        "composerFormBottom": 960,
+        "messageBlocks": 2,
+        "sourceLinks": [
+          "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth"
+        ],
+        "smallTargets": [],
+        "hasFreshness": true
+      }
+    },
+    {
+      "viewport": "1440x900",
+      "welcome": {
+        "vw": 1440,
+        "vh": 900,
+        "docW": 1440,
+        "overflowX": false,
+        "sidebarVisible": true,
+        "menuVisible": false,
+        "navVisible": true,
+        "navText": "TODAY\n\nExpense ratio of HDFC Flexi Cap\n\nYESTERDAY\n\nELSS lock-in period",
+        "composerVisible": true,
+        "composerFormBottom": 836,
+        "messageBlocks": 0,
+        "sourceLinks": [],
+        "smallTargets": []
+      },
+      "drawer": null,
+      "chat": {
+        "vw": 1440,
+        "vh": 900,
+        "docW": 1440,
+        "overflowX": false,
+        "sidebarVisible": true,
+        "menuVisible": false,
+        "navVisible": true,
+        "navText": "TODAY\n\nExpense ratio of HDFC Flexi Cap\n\nYESTERDAY\n\nELSS lock-in period",
+        "composerVisible": true,
+        "composerFormBottom": 836,
+        "messageBlocks": 2,
+        "sourceLinks": [
+          "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth"
+        ],
+        "smallTargets": [],
+        "hasFreshness": true
+      }
+    }
+  ],
+  "console_errors": []
+}

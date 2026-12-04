@@ -103,7 +103,7 @@ This document specifies the runtime containers, the offline ingestion pipeline, 
 | Every factual answer has exactly one citation | Citation travels as chunk metadata; validator rejects anything outside the retrieved set. |
 | ≤ 3 sentences | Sentence tokenizer plus validator; deterministic fallback is pre-written to fit. |
 | No performance claims | Returns/NAV/ratings are **excluded at extraction**, so they cannot be retrieved. |
-| No PII | Two-stage PII gate (browser + API), no persistence, no logging of message text. |
+| No PII | Two-stage PII gate (browser + API), no server persistence, no logging of message text; history is local-only and PII-flagged questions are redacted before storage. |
 | English, INR, Direct plan | Formatter in `generation.py`; prompt instructions; tests on `₹` and canonical names. |
 | Local demo, no auth | Single-user local topology; production changes are out of scope (§19). |
 
@@ -140,7 +140,7 @@ flowchart TB
 ```mermaid
 flowchart LR
     subgraph Browser["Browser"]
-        UI["Next.js 15 client<br/>React state only<br/>PII pre-check<br/>no persistence"]
+        UI["Next.js 15 client<br/>React state + local history<br/>PII pre-check<br/>no server persistence"]
     end
 
     subgraph App["Application host (local machine)"]
@@ -765,7 +765,7 @@ flowchart TB
 - Assistant turns show a small accent dot + "INDmoney" label; user turns are right-aligned bubbles.
 - Auto-scroll only when the user is near the bottom (`scrollTop + clientHeight > scrollHeight - 80`).
 - The source card is the only clickable element inside an assistant message.
-- No `localStorage`, cookies, or message-text analytics. **"New chat"** clears state and returns to the welcome view.
+- Conversation history is stored in the browser's `localStorage` only, never sent to the API. PII-flagged questions are redacted before storage. No cookies or message-text analytics. **"New chat"** returns to the welcome view without deleting history.
 
 ### 11.2 Scheme chips
 
@@ -951,7 +951,7 @@ The system prefers **no answer over an ungrounded answer**, and **a deterministi
 | ADR-6 | Deterministic fallback, not a second LLM call | Retry with stricter prompt | Guarantees numbers and citation; no added cost | Less fluent on validator failure |
 | ADR-7 | Performance excluded at extraction | Prompt instruction | Structural, auditable guarantee | Some page content unused |
 | ADR-8 | Headless Chromium for S6 | Proxy, cached copy | Official page, no intermediary, reproducible | Browser binary in build |
-| ADR-9 | No chat persistence | Local DB, analytics | Privacy by design | Refresh clears conversation |
+| ADR-9 | Local-only chat history | Server DB, analytics | Privacy by design; sidebar requested at demo polish | History survives refresh in the same browser, never crosses devices, and is not sent to the API |
 | ADR-10 | Six hard-coded URLs | Dynamic discovery | Brief restricts sources | Manual update when brief changes |
 | ADR-11 | Derived absence facts, reviewed rules only | LLM inference; omit the answer | Q8 needs "no lock-in" without inventing facts | Small curated rule set; must be tested |
 | ADR-12 | Client-side PII pre-check | Server-only | "Do not accept" is stronger than "reject"; avoids sending PII at all | Duplicate regexes must stay in sync |
@@ -1104,7 +1104,7 @@ The invariant for scaling: **stage contracts do not change.** Adding an AMC adds
 | R4 | Hallucinated number/wrong scheme | Validator + fallback + filters |
 | R5 | Invalid model ID | `gemini-2.5-flash`, env-configurable |
 | R6 | Python 3.14 incompatibility | Python 3.12 venv in Phase 0 |
-| R7 | PII leak | Pre-check + server gate + no persistence + Q27–28 tests |
+| R7 | PII leak | Pre-check + server gate + no server persistence + Q27-28 tests |
 | R8 | Stale facts | `fetched_at` + rebuild command |
 | R9 | Answers read as advice | Persistent disclaimer + refusals |
 | R10 | Thin corpus for factsheet | `no_answer` + factsheet URL open item |

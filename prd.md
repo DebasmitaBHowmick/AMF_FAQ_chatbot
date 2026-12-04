@@ -576,7 +576,7 @@ Clicking a chip fills and sends the question (one tap, no extra confirm).
 - Refusals: same layout, shield icon, neutral surface; **never red**, never shaming.
 - Streaming: if enabled, show token stream with a blinking caret; otherwise a three-dot "Checking official sources…" indicator (min 300 ms so it doesn't flash).
 - Auto-scroll to the newest answer, except when the user has scrolled up.
-- "New chat" resets to welcome. No history persistence.
+- "New chat" resets to welcome. Conversation history is kept in the browser's `localStorage` only and listed in the left sidebar; nothing is stored on the server.
 - Errors: inline card with retry, not a toast.
 
 ### 9.5 Composer
@@ -595,6 +595,8 @@ Clicking a chip fills and sends the question (one tap, no extra confirm).
 | `< 640px` (mobile) | 16 px gutters; header shows mark + "MF Facts" only; chips stack vertically; composer full width; answer text 15 px; source card full width |
 | `640–1024px` (tablet) | 24 px gutters; max-width 720 px; chips 1–2 per row; 3 examples visible |
 | `> 1024px` (desktop) | 32 px gutters; max-width 820 px; header full wordmark; hover states active |
+
+History navigation: a persistent 272 px conversation sidebar at `≥ 1024px`; a slide-in drawer with backdrop below `1024px`.
 
 No horizontal scroll at 360 px. All touch targets ≥ 44×44 px. Test at 360×640, 768×1024, 1440×900.
 
@@ -914,3 +916,4 @@ https://investor.sebi.gov.in/
 2. **Sixth source:** one official HDFC MF page added for statement-download coverage (approved).
 3. **Source domain:** the five seed pages are on Groww, not `indmoney.com`; the product is INDmoney-branded but cites the mandated pages. The UI never implies Groww is INDmoney.
 4. **Performance:** the brief says "link to the official factsheet"; the corpus has no factsheet page. Until Phase 2 pins one, performance deflections link the HDFC MF site and the relevant scheme page. This is tracked as open item 16.1(1).
+5. **Conversation history:** added at user request after the original "no persistence" spec. It is local-only (`localStorage`), never sent to the API, and PII-flagged questions are redacted before storage.

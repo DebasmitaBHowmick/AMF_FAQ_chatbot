@@ -352,7 +352,7 @@ CORS allows only `http://localhost:3000`. `config.py` reads `.env` once at impor
 
 ## 6. Phase 2 — Loading
 
-**Status:** `NEXT` (starts after P0)  
+**Status:** `DONE` (checkpoint 1)  
 **Goal:** fetch all six allowlisted pages, snapshot the raw HTML, extract facts and sections, and write immutable, reproducible documents.
 
 ### 6.1 Prerequisites
@@ -551,7 +551,7 @@ $py = ".\apps\api\.venv\Scripts\python.exe"
 
 ## 7. Phase 3 — Chunking
 
-**Status:** `PENDING`  
+**Status:** `DONE` (checkpoint 1)  
 **Goal:** convert normalized documents into atomic fact chunks, bounded prose chunks, and ordered step chunks with complete citation metadata.
 
 ### 7.1 Tasks
@@ -674,7 +674,7 @@ The architecture §0.3 resolution applies: the total is the gate; component rang
 
 ## 8. Phase 4 — Embedding
 
-**Status:** `PENDING`  
+**Status:** `DONE` (checkpoint 1)  
 **Goal:** embed every chunk with all-MiniLM-L6-v2 and persist a clean, reproducible Chroma collection.
 
 ### 8.1 Tasks
@@ -760,7 +760,7 @@ Chroma is the only retrieval dependency. `build_manifest.json` supplies the corp
 
 ## 9. Phase 5 — Retrieval
 
-**Status:** `PENDING`  
+**Status:** `DONE` (checkpoint 2)  
 **Goal:** turn a question into a filtered, reranked, diversified top-5 list, and expose it through `POST /search` for independent demonstration.
 
 ### 9.1 Tasks
@@ -912,7 +912,7 @@ Transcribe PRD §12 into `apps/api/tests/fixtures/golden_set.json`:
 
 ## 10. Phase 6 — Generation and guardrails
 
-**Status:** `PENDING`  
+**Status:** `DONE` (checkpoint 2; live Gemini deferred until a key is supplied)  
 **Goal:** turn retrieved chunks into a grounded, cited, ≤ 3-sentence answer, or a deterministic refusal/fallback, with PII never leaving the process.
 
 ### 10.1 Tasks
@@ -1119,8 +1119,10 @@ The UI needs only `POST /chat`, `GET /schemes`, `GET /meta/corpus`, and `GET /he
 
 ## 11. Phase 7 — UI
 
-**Status:** `PENDING`  
+**Status:** `PENDING` (chat shell, local history sidebar and scripted responsive check implemented)  
 **Goal:** deliver the black, single-column INDmoney chat UI exactly per PRD §9, wired to the API, responsive and accessible.
+
+> 2026-12-04: 7.13 and 7.14 are implemented. History is `localStorage` only, PII-flagged questions are redacted before storage, and the sidebar becomes a drawer below 1024 px. Responsive evidence: `docs/phase-reports/ui-check.json`.
 
 ### 11.1 Tasks
 
@@ -1138,6 +1140,8 @@ The UI needs only `POST /chat`, `GET /schemes`, `GET /meta/corpus`, and `GET /he
 | 7.10 | Implement responsive rules at 360/768/1440 | `globals.css` |
 | 7.11 | Implement keyboard path, focus rings, aria-live, reduced motion | components |
 | 7.12 | Add Playwright UI smoke tests | `apps/web/tests/test_ui.spec.ts` |
+| 7.13 | Add local-only conversation history sidebar (persistent at >=1024 px, drawer below) | `apps/web/components/Sidebar.tsx`, `apps/web/lib/history.ts` |
+| 7.14 | Add scripted responsive UI check at 360/768/1440 | `scripts/ui_check.py` |
 
 ### 11.2 Required copy
 
