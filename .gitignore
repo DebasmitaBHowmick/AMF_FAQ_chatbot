@@ -1,0 +1,33 @@
+# Python
+apps/api/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Data artifacts (snapshots and index are reproducible, not source)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/chroma/*
+!data/chroma/.gitkeep
+
+# Node / Next.js
+apps/web/node_modules/
+apps/web/.next/
+apps/web/out/
+apps/web/*.tsbuildinfo
+apps/web/.env*
+!apps/web/.env.example
+
+# Logs and OS noise
+*.log
+.DS_Store
+Thumbs.db

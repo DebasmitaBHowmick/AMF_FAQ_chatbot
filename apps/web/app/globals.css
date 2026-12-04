@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #000000;
+  --surface: #0b0b0d;
+  --surface-2: #141417;
+  --text: #ffffff;
+  --text-muted: #a1a1aa;
+  --text-faint: #6b6b73;
+  --line: #222226;
+  --accent-start: #4f7cff;
+  --accent-end: #22d3ee;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent-start) 35%, transparent);
+  color: var(--text);
+}
