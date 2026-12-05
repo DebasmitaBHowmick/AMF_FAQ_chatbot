@@ -116,7 +116,8 @@ MEASURE = """
   const nav = document.querySelector('nav[aria-label="Conversation history"]');
   const composer = document.querySelector('#composer');
   const form = composer ? composer.closest('form') : null;
-  const smallTargets = [...document.querySelectorAll('button, a[href]')]
+  const main = document.querySelector('main');
+  const smallTargets = [...document.querySelectorAll('button, a[href], textarea')]
     .filter(visible)
     .map((el) => ({
       label: (el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 50),
@@ -128,6 +129,10 @@ MEASURE = """
     vh: window.innerHeight,
     docW: document.documentElement.scrollWidth,
     overflowX: document.documentElement.scrollWidth > window.innerWidth,
+    mainOverflowX: Boolean(main && main.scrollWidth > main.clientWidth + 1),
+    composerFontPx: composer
+      ? parseFloat(getComputedStyle(composer).fontSize)
+      : null,
     sidebarVisible: Boolean(aside && aside.getAttribute('role') !== 'dialog'),
     menuVisible: Boolean(menu && visible(menu)),
     navVisible: Boolean(nav && visible(nav)),
@@ -193,7 +198,15 @@ def main() -> int:
 
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel="chrome", headless=True)
-        for width, height in ((360, 640), (768, 1024), (1440, 900)):
+        for width, height in (
+            (320, 568),
+            (360, 640),
+            (390, 844),
+            (412, 915),
+            (640, 360),
+            (768, 1024),
+            (1440, 900),
+        ):
             context = browser.new_context(viewport={"width": width, "height": height})
             context.add_init_script(INIT_SCRIPT)
             page = context.new_page()
@@ -222,7 +235,12 @@ def main() -> int:
         chat = result["chat"]
         checks = {
             "no horizontal overflow": not welcome["overflowX"]
-            and not chat["overflowX"],
+            and not chat["overflowX"]
+            and not welcome["mainOverflowX"]
+            and not chat["mainOverflowX"],
+            "composer font >= 16px (no iOS zoom)": (
+                (welcome["composerFontPx"] or 0) >= 16
+            ),
             "composer within viewport": (
                 welcome["composerFormBottom"] is not None
                 and welcome["composerFormBottom"] <= welcome["vh"] + 1

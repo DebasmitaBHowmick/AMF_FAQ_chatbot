@@ -19,7 +19,7 @@ function formatDate(iso: string): string {
 export function UserMessage({ text }: { text: string }) {
   return (
     <div className="flex justify-end">
-      <div className="max-w-[85%] rounded-2xl rounded-br-md bg-[var(--surface-2)] px-4 py-2.5 text-[14.5px] leading-6 text-white sm:max-w-[75%]">
+      <div className="max-w-[85%] break-words rounded-2xl rounded-br-md bg-[var(--surface-2)] px-4 py-2.5 text-[14.5px] leading-6 text-white sm:max-w-[75%]">
         {text}
       </div>
     </div>
@@ -49,7 +49,7 @@ export function AssistantMessage({ message }: { message: ChatMessage }) {
           {message.intent === "statement_howto" ? " · Statement help" : ""}
           {message.intent === "pii" ? " · Privacy" : ""}
         </p>
-        <p className="whitespace-pre-wrap text-[15px] leading-7 text-white">
+        <p className="whitespace-pre-wrap break-words text-[15px] leading-7 text-white">
           {message.answer}
         </p>
         {message.source ? <SourceCard source={message.source} /> : null}

@@ -61,7 +61,7 @@ export function Composer({
           rows={1}
           maxLength={MAX_CHARS}
           placeholder="Ask about expense ratio, exit load, SIP, lock-in…"
-          className="max-h-36 min-h-10 w-full resize-none bg-transparent py-2 text-[15px] leading-6 text-white outline-none placeholder:text-[var(--text-faint)]"
+          className="max-h-36 min-h-11 w-full resize-none bg-transparent py-2 text-base leading-6 text-white outline-none placeholder:text-[var(--text-faint)]"
         />
         <button
           type="submit"

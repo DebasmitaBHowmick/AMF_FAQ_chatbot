@@ -28,7 +28,7 @@ export function SourceCard({ source }: { source: Source }) {
         <span className="block text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--text-faint)]">
           Source · {domainOf(source.url)}
         </span>
-        <span className="mt-0.5 block text-[13px] leading-5 text-[var(--text-muted)] group-hover:text-white">
+        <span className="mt-0.5 block break-words text-[13px] leading-5 text-[var(--text-muted)] group-hover:text-white">
           {source.title}
         </span>
       </span>

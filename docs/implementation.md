@@ -1122,7 +1122,7 @@ The UI needs only `POST /chat`, `GET /schemes`, `GET /meta/corpus`, and `GET /he
 **Status:** `PENDING` (chat shell, local history sidebar and scripted responsive check implemented)  
 **Goal:** deliver the black, single-column INDmoney chat UI exactly per PRD §9, wired to the API, responsive and accessible.
 
-> 2026-12-04: 7.13 and 7.14 are implemented. History is `localStorage` only, PII-flagged questions are redacted before storage, and the sidebar becomes a drawer below 1024 px. Responsive evidence: `docs/phase-reports/ui-check.json`.
+> 2026-12-04: 7.13 and 7.14 are implemented. History is `localStorage` only, PII-flagged questions are redacted before storage, and the sidebar becomes a drawer below 1024 px. Responsive evidence: `docs/phase-reports/ui-check.json` at 320×568, 360×640, 390×844, 412×915, 640×360, 768×1024 and 1440×900. The composer uses a 16 px input font (no iOS focus zoom), long unbroken text wraps inside bubbles, and the history drawer and RAG dialog fit every tested viewport.
 
 ### 11.1 Tasks
 

@@ -1,0 +1,11 @@
+{
+  "url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+  "final_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+  "http_status": 200,
+  "fetched_at": "2026-12-04T15:35:27Z",
+  "sha256": "400abf17cb4f5860368407ff02a7d64f1c5da28f07e24535866bd82784a8cdf5",
+  "bytes": 463103,
+  "transport": "http",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+  "extractor_version": "load-v1"
+}

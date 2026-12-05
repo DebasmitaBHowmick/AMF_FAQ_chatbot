@@ -1,0 +1,11 @@
+{
+  "url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+  "final_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+  "http_status": 200,
+  "fetched_at": "2026-12-04T15:35:28Z",
+  "sha256": "6ba5f2c3d63470c79a1881e47644823605f0d8fd7fff7c577a4c655d76d3fd2e",
+  "bytes": 508706,
+  "transport": "http",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+  "extractor_version": "load-v1"
+}

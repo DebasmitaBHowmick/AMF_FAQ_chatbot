@@ -1,0 +1,11 @@
+{
+  "url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+  "final_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+  "http_status": 200,
+  "fetched_at": "2026-12-04T15:35:30Z",
+  "sha256": "a2fc12867386270aaa4ce327bf77d482f3148c3d86ef190c66204989f6f2f4d8",
+  "bytes": 500648,
+  "transport": "http",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+  "extractor_version": "load-v1"
+}

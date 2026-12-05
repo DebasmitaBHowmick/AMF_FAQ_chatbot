@@ -1,0 +1,11 @@
+{
+  "url": "https://groww.in/mutual-funds/amc/hdfc-mutual-funds",
+  "final_url": "https://groww.in/mutual-funds/amc/hdfc-mutual-funds",
+  "http_status": 200,
+  "fetched_at": "2026-12-04T15:34:37Z",
+  "sha256": "1184f9309d000b711f5986460b8490090cbe88a126cfd186f9e367ddd220dff0",
+  "bytes": 252391,
+  "transport": "http",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+  "extractor_version": "load-v1"
+}
