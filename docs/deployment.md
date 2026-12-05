@@ -12,7 +12,8 @@ Browser ──▶ Vercel (Next.js, same-origin /api/*) ──▶ Railway (FastAP
 > **Verified 2026-12-05:** API at
 > `https://amffaqchatbot-production-52608006.up.railway.app` returns
 > `index_count: 72` and passes the factual, performance, advisory and PII
-> paths. The Vercel URL is added once its deploy is verified.
+> paths. Web at `https://indmoney-mf-facts.vercel.app` serves the same UI copy,
+> answers through the `/api/*` proxy, and persists history in localStorage.
 
 ## 0. Prerequisites
 
@@ -113,6 +114,11 @@ Region: choose the Railway region closest to your Vercel region (e.g.
    `next.config.ts` reads this at **build time** to generate the rewrite.
    Changing it later requires a **redeploy**, not just a restart.
 4. Deploy, then open the Vercel URL.
+
+Current production project: `indmoney-mf-facts` at
+`https://indmoney-mf-facts.vercel.app`, Root Directory `apps/web`, Git branch
+`main`, Node.js 26.x, region `iad1`. The project is Git-connected, so pushes
+to `main` deploy automatically.
 
 The browser calls `/api/chat` on the Vercel origin; Vercel proxies it to
 `https://<railway-domain>/chat`. Because the proxy is server-side, the API's

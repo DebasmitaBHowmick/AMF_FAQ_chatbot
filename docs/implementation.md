@@ -1404,10 +1404,10 @@ Then create `apps/api/main.py` with `/health`, render the black shell, and recor
 **Verified 2026-12-05.** One repository serves both platforms: Railway builds
 the root `Dockerfile`; Vercel builds `apps/web`.
 
-| Platform | Configuration | State |
+| Platform | Configuration | Live URL |
 |---|---|---|
-| Railway | Root `/`, Dockerfile builder, `/health` check, `GEMINI_MODEL=gemini-2.5-flash`, 2 GB RAM, domain target port `8080` | API live |
-| Vercel | Root Directory `apps/web`, `API_BASE_URL` read at build time | pending |
+| Railway | Root `/`, Dockerfile builder, `/health` check, `GEMINI_MODEL=gemini-2.5-flash`, 2 GB RAM, domain target port `8080` | `https://amffaqchatbot-production-52608006.up.railway.app` |
+| Vercel | Root Directory `apps/web`, Git-connected `main`, Node 26.x, region `iad1`, `API_BASE_URL` set for production, preview and development | `https://indmoney-mf-facts.vercel.app` |
 
 ### 19.1 API evidence
 
@@ -1431,8 +1431,23 @@ returns Railway's 404 fallback.
 grounded fallback. Adding the key switches to live Gemini generation without
 changing the response contract.
 
-### 19.2 Remaining
+### 19.2 Web evidence
 
-1. Deploy `apps/web` to Vercel with `API_BASE_URL` set to the Railway origin.
-2. Re-run the browser checks: chips, history reload, refusal copy, 360 px.
-3. Record the Vercel URL here and mark this section complete.
+| Check | Result |
+|---|---|
+| `GET /` | 200 HTML, title `INDmoney MF Facts — HDFC Mutual Fund`, no console errors |
+| Welcome | Headline, subline, three chips and the disclaimer render at 1000×700 |
+| `GET /api/health` | Proxied to Railway; `index_count=72` |
+| Chip answer | Flexi Cap expense ratio `0.74%`, one groww.in source card, `Last updated from sources: 04 Dec 2026` |
+| History | Question appears in the sidebar, survives reload, and reopening restores answer, source and freshness line |
+| PII | Notice shown; PAN absent from DOM and localStorage; zero `/api/chat` requests |
+| Layout | No horizontal scroll at the default desktop width |
+
+### 19.3 Remaining
+
+1. Re-run the 7-viewport responsive gate against the live URL (the local
+   run is recorded in `docs/phase-reports/ui-check.json`).
+2. Add `GEMINI_API_KEY` to Railway for live Gemini generation; the fallback is
+   deterministic and fully grounded without it.
+3. Optionally auto-open the most recent conversation on reload; today the app
+   starts a new chat and the sidebar restores on click.
