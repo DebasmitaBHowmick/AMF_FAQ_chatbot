@@ -1,0 +1,9 @@
+{
+  "built_at": "2026-12-04T15:47:34Z",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "model_revision": "main",
+  "dimension": 384,
+  "chunk_count": 72,
+  "corpus_sha256": "a8f7dc492c42a10b27a1a3c8583f65da7fe2c3288dc36cdcdd3b4a9f4de3717c",
+  "collection": "hdfc_mf_facts_v1"
+}

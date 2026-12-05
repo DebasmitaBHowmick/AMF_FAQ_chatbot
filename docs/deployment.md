@@ -1,0 +1,148 @@
+# Deployment runbook — Vercel (web) + Railway (API)
+
+The web app is stateless and belongs on Vercel. The API needs Python, 72
+indexed vectors, and the MiniLM model, so it runs as a Docker service on
+Railway. The browser only talks to Vercel; Vercel's `/api/*` rewrite proxies
+to Railway, so no browser CORS changes are required.
+
+```
+Browser ──▶ Vercel (Next.js, same-origin /api/*) ──▶ Railway (FastAPI + Chroma + MiniLM)
+```
+
+## 0. Prerequisites
+
+- GitHub repository with this project pushed.
+- Railway account (Hobby or trial) and Vercel account.
+- `GEMINI_API_KEY` from Google AI Studio (optional — without it the API uses
+  the deterministic grounded fallback).
+- The index artifacts committed to git. They are currently gitignored, so
+  Railway's GitHub build would not see them.
+
+## 1. Commit the index artifacts
+
+`data/processed/` (~62 KB) and `data/chroma/` (~1.1 MB) are required at
+runtime. Commit them once:
+
+```powershell
+cd C:\INDMoneyChatbot
+git add -A
+git add -f data/processed data/chroma
+git commit -m "Ship RAG API, web UI, index artifacts and deployment configuration"
+git push origin main
+```
+
+Once tracked, the ignore rules no longer affect them. `data/raw/` stays out
+of git and out of the image.
+
+## 2. Deploy the API on Railway
+
+1. **New Project → Deploy from GitHub repo** and pick the repository.
+2. Railway reads `railway.json` and builds the root `Dockerfile`.
+3. Set variables (Service → **Variables**):
+
+   | Variable | Value | Required |
+   |---|---|---|
+   | `GEMINI_MODEL` | `gemini-2.5-flash` | Yes — startup fails without it |
+   | `GEMINI_API_KEY` | your key | No — fallback works without it |
+   | `CHROMA_DIR` | `./data/chroma` | No (default) |
+   | `CHROMA_COLLECTION` | `hdfc_mf_facts_v1` | No (default) |
+   | `EMBEDDING_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | No (default) |
+   | `HDFC_FACTSHEET_URL` | `https://www.hdfcfund.com/` | No (default) |
+
+   Do **not** set `PORT`; Railway injects it.
+
+4. **Settings → Resources**: at least **1 GB RAM**, preferably **2 GB**.
+   Loading torch + MiniLM + Chroma in 512 MB will OOM.
+5. **Settings → Networking → Generate Domain**. Copy the public URL, e.g.
+   `https://indmoney-mf-facts-production.up.railway.app`.
+6. Wait for the healthcheck (`/health`) to go green. First build takes several
+   minutes (torch + model download); later builds are cached.
+7. Verify:
+
+   ```powershell
+   curl https://<railway-domain>/health
+   # {"status":"ok","model_loaded":true,"index_count":72,"corpus_date":"..."}
+   ```
+
+   `model_loaded` is a proxy for `index_count > 0`; the MiniLM weights load
+   lazily on the first `/chat` or `/search` call. The image has them cached,
+   so that first call costs a few seconds, not a download.
+
+Region: choose the Railway region closest to your Vercel region (e.g.
+`us-east4` with Vercel `iad1`).
+
+## 3. Deploy the web app on Vercel
+
+1. **Add New → Project → Import** the same repository.
+2. Configure:
+   - **Root Directory**: `apps/web` (there is no root `package.json`).
+   - **Framework Preset**: Next.js (auto-detected).
+   - **Install Command**: `npm install`
+   - **Build Command**: `npm run build`
+   - **Node.js Version**: 20.x or 22.x.
+3. **Environment Variables** (Production + Preview):
+
+   | Variable | Value |
+   |---|---|
+   | `API_BASE_URL` | `https://<railway-domain>` (no trailing slash) |
+
+   `next.config.ts` reads this at **build time** to generate the rewrite.
+   Changing it later requires a **redeploy**, not just a restart.
+4. Deploy, then open the Vercel URL.
+
+The browser calls `/api/chat` on the Vercel origin; Vercel proxies it to
+`https://<railway-domain>/chat`. Because the proxy is server-side, the API's
+hardcoded `FRONTEND_ORIGIN = http://localhost:3000` does not block it.
+
+## 4. Post-deploy checks
+
+```powershell
+# API
+curl https://<railway-domain>/health
+curl https://<railway-domain>/meta/corpus
+curl -X POST https://<railway-domain>/chat `
+  -H "Content-Type: application/json" `
+  -d '{\"message\":\"What is the expense ratio of HDFC Flexi Cap Fund?\"}'
+
+# Web
+curl -I https://<vercel-domain>/
+```
+
+In the browser:
+
+- Ask a chip question → answer has one source link and
+  `Last updated from sources: ...`.
+- Reload → sidebar history survives (localStorage only).
+- Ask an advisory or PAN question → refusal copy, no PAN echoed.
+- Test 360×640, 768×1024, 1440×900.
+
+## 5. Updating the corpus or code
+
+- **Code only:** push to GitHub; both services redeploy.
+- **Index rebuild:** run `scripts/load.py`, `scripts/chunk.py`,
+  `scripts/build_index.py` locally, commit `data/processed/` and
+  `data/chroma/` with `git add -f`, then push. Railway rebuilds the image.
+- **Env change:** Railway restarts automatically; Vercel needs a redeploy for
+  `API_BASE_URL`.
+
+## Troubleshooting
+
+| Symptom | Cause / fix |
+|---|---|
+| Railway build fails on `torch==2.15.0+cpu` | The Dockerfile must keep `--extra-index-url https://download.pytorch.org/whl/cpu`. |
+| API crashes: `GEMINI_MODEL must be set` | Add `GEMINI_MODEL=gemini-2.5-flash` to Railway variables. |
+| `/health` shows `index_count: 0` | Index artifacts missing from the image. `git add -f data/processed data/chroma` and push. |
+| Vercel shows “couldn't reach the facts service” | `API_BASE_URL` wrong/empty, or set after the last build. Fix and redeploy. |
+| Vercel 504 on `/api/chat` | Railway cold start or slow Gemini call. Warm `/search` after deploy; retry. Hobby Vercel limits proxy duration. |
+| Railway OOM / restarts | Raise memory to 2 GB; keep `OMP_NUM_THREADS=1` (already set). |
+| Sidebar empty after refresh | localStorage is per-browser and per-origin; expected. Private mode blocks it. |
+| CORS error in console | Only happens if the browser calls Railway directly. Route through `/api/*` or make `FRONTEND_ORIGIN` configurable. |
+
+## Notes
+
+- No Railway volume is needed: the index and model are baked into the image,
+  and `/feedback` stores nothing.
+- Conversation history is browser-only (`localStorage`); it never reaches
+  Railway or Vercel and is not shared across devices.
+- `GEMINI_API_KEY` is optional; without it answers use the offline
+  S6-grounded fallback.
