@@ -1396,3 +1396,43 @@ npx.cmd create-next-app@15 apps/web --typescript --tailwind --eslint --app --no-
 Then create `apps/api/main.py` with `/health`, render the black shell, and record the Phase 0 report.
 
 **Phase 2 kickoff after P0:** build `ALLOWED_SOURCES`, fetch the six pages, snapshot before parsing, and write `documents.jsonl` + `manifest.json`. The first real proof is six manifest rows and a Large Cap record with ≥ 8 facts and no performance fields.
+
+---
+
+## 19. Deployment status
+
+**Verified 2026-12-05.** One repository serves both platforms: Railway builds
+the root `Dockerfile`; Vercel builds `apps/web`.
+
+| Platform | Configuration | State |
+|---|---|---|
+| Railway | Root `/`, Dockerfile builder, `/health` check, `GEMINI_MODEL=gemini-2.5-flash`, 2 GB RAM, domain target port `8080` | API live |
+| Vercel | Root Directory `apps/web`, `API_BASE_URL` read at build time | pending |
+
+### 19.1 API evidence
+
+| Check | Result |
+|---|---|
+| `GET /health` | `status=ok`, `model_loaded=true`, `index_count=72`, `corpus_date=2026-12-04` |
+| `GET /meta/corpus` | 6 documents, 72 chunks, built `2026-12-04T15:47:34Z` |
+| Factual | Flexi Cap expense ratio `0.74%`, one groww.in source, freshness line |
+| Performance | Refused; factsheet link; no numbers |
+| Advisory | Refused; SEBI investor education link |
+| PII | Refused; PAN not echoed; no source card |
+| Encoding | Response bytes decode as UTF-8 with no replacement characters |
+
+Two failures were Railway-only and are fixed: `GEMINI_MODEL` was never saved
+(startup `RuntimeError`), and the generated domain targeted port `5050` while
+the injected `PORT` was `8080` (502). The generated domain carries a random
+suffix; the name predicted from the service name is not registered, so it
+returns Railway's 404 fallback.
+
+`GEMINI_API_KEY` is still unset, so answers come from the deterministic
+grounded fallback. Adding the key switches to live Gemini generation without
+changing the response contract.
+
+### 19.2 Remaining
+
+1. Deploy `apps/web` to Vercel with `API_BASE_URL` set to the Railway origin.
+2. Re-run the browser checks: chips, history reload, refusal copy, 360 px.
+3. Record the Vercel URL here and mark this section complete.

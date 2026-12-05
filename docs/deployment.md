@@ -9,30 +9,42 @@ to Railway, so no browser CORS changes are required.
 Browser ──▶ Vercel (Next.js, same-origin /api/*) ──▶ Railway (FastAPI + Chroma + MiniLM)
 ```
 
+> **Verified 2026-12-05:** API at
+> `https://amffaqchatbot-production-52608006.up.railway.app` returns
+> `index_count: 72` and passes the factual, performance, advisory and PII
+> paths. The Vercel URL is added once its deploy is verified.
+
 ## 0. Prerequisites
 
 - GitHub repository with this project pushed.
 - Railway account (Hobby or trial) and Vercel account.
 - `GEMINI_API_KEY` from Google AI Studio (optional — without it the API uses
   the deterministic grounded fallback).
-- The index artifacts committed to git. They are currently gitignored, so
-  Railway's GitHub build would not see them.
+- The index artifacts committed to git (`data/processed/` and
+  `data/chroma/`). They are gitignored by pattern, so they were force-added
+  once and are now tracked; a fresh clone contains them.
 
-## 1. Commit the index artifacts
+## 1. Index artifacts in git
 
 `data/processed/` (~62 KB) and `data/chroma/` (~1.1 MB) are required at
-runtime. Commit them once:
+runtime and are already tracked (force-added past the ignore rules). Verify:
 
 ```powershell
-cd C:\INDMoneyChatbot
-git add -A
+git ls-tree -r --name-only origin/main -- data/processed data/chroma
+```
+
+`data/raw/` stays out of git and out of the image. To rebuild the index:
+
+```powershell
+python scripts/load.py
+python scripts/chunk.py
+python scripts/build_index.py
 git add -f data/processed data/chroma
-git commit -m "Ship RAG API, web UI, index artifacts and deployment configuration"
+git commit -m "Rebuild index"
 git push origin main
 ```
 
-Once tracked, the ignore rules no longer affect them. `data/raw/` stays out
-of git and out of the image.
+Railway rebuilds the image on push; the web app is unaffected.
 
 ## 2. Deploy the API on Railway
 
@@ -53,11 +65,23 @@ of git and out of the image.
 
 4. **Settings → Resources**: at least **1 GB RAM**, preferably **2 GB**.
    Loading torch + MiniLM + Chroma in 512 MB will OOM.
-5. **Settings → Networking → Generate Domain**. Copy the public URL, e.g.
-   `https://indmoney-mf-facts-production.up.railway.app`.
-6. Wait for the healthcheck (`/health`) to go green. First build takes several
+5. **Settings → Networking → Generate Domain**. This creates a hostname with a
+   random suffix, e.g.
+   `https://amffaqchatbot-production-52608006.up.railway.app`. Use the URL the
+   dashboard or `railway domain` prints, not one guessed from the service
+   name: an unregistered name returns Railway's `404 x-railway-fallback`.
+6. **Match the domain's target port to the app.** Uvicorn logs
+   `Uvicorn running on http://0.0.0.0:8080` because Railway injects `PORT`.
+   A freshly generated domain defaults to `5050`, so `/health` returns 502
+   until you change it:
+
+   ```powershell
+   railway domain update <host> --port 8080
+   ```
+
+7. Wait for the healthcheck (`/health`) to go green. First build takes several
    minutes (torch + model download); later builds are cached.
-7. Verify:
+8. Verify:
 
    ```powershell
    curl https://<railway-domain>/health
@@ -135,6 +159,9 @@ In the browser:
 | Vercel shows “couldn't reach the facts service” | `API_BASE_URL` wrong/empty, or set after the last build. Fix and redeploy. |
 | Vercel 504 on `/api/chat` | Railway cold start or slow Gemini call. Warm `/search` after deploy; retry. Hobby Vercel limits proxy duration. |
 | Railway OOM / restarts | Raise memory to 2 GB; keep `OMP_NUM_THREADS=1` (already set). |
+| Railway deployment `SUCCESS` but every path returns 502 | The public domain's target port does not match the injected `PORT` (8080). `railway domain update <host> --port 8080`. |
+| Domain returns `404 {"code":404,"message":"Application not found"}` with `x-railway-fallback: true` | The hostname is not attached to any service. Generate the domain on the deployed service and use the printed URL; predicted names are unregistered. |
+| Railway warns `Config as Code (railway.json) is deprecated` | Harmless until 2027-01-01. Migrate later with `railway config migrate`. |
 | Sidebar empty after refresh | localStorage is per-browser and per-origin; expected. Private mode blocks it. |
 | CORS error in console | Only happens if the browser calls Railway directly. Route through `/api/*` or make `FRONTEND_ORIGIN` configurable. |
 
